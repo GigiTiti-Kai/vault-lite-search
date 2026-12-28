@@ -1,0 +1,15 @@
+vault_path = "/path/to/your/obsidian-vault"
+db_path = "~/.local/share/vault-lite/index.sqlite"
+
+embedding_base_url = "https://api.openai.com/v1"
+embedding_model = "text-embedding-3-small"
+embedding_batch_size = 64
+
+ignore = [
+  ".git/**",
+  ".obsidian/**",
+  ".trash/**",
+  "node_modules/**",
+  "plans/**",
+  "*.canvas",
+]

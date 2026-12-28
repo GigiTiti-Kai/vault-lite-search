@@ -1,0 +1,6 @@
+# Claude Code 並列セッション・subagent isolation 用の一時 worktree（公式推奨で gitignore）
+# https://code.claude.com/docs/en/worktrees
+.claude/worktrees/
+
+.omc/
+/target/

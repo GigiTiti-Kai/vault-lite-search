@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+umask 077
+export PATH=/usr/bin:/bin
+root="$(cd "$(dirname "$0")/.." && pwd -P)"
+# An ephemeral process with no network, Windows interop, Vault mount or user home.
+exec /usr/bin/bwrap --die-with-parent --new-session --unshare-all --clearenv \
+    --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
+    --ro-bind /etc/ld.so.cache /etc/ld.so.cache --dev /dev --proc /proc --tmpfs /tmp \
+    --dir /empty --setenv HOME /empty --setenv PATH /env/bin:/usr/bin \
+    --setenv OPENBLAS_NUM_THREADS 1 --setenv OMP_NUM_THREADS 3 --setenv TOKENIZERS_PARALLELISM false \
+    --ro-bind "$root/env" /env --ro-bind "$root/model" /model --ro-bind "$root/local/ruri.py" /ruri.py \
+    --chdir /empty /env/bin/python -IBu /ruri.py "$1"
